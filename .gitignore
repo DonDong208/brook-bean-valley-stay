@@ -1,0 +1,9 @@
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 工具与中间产物
+.workbuddy/
+staging/
+*.log
