@@ -421,8 +421,8 @@ We'll do the rest.</h2>
       <form class="rv" id="enquiry" novalidate>
         <h3>CHECK AVAILABILITY · 查询空房</h3>
         <div class="grid2">
-          <label class="field"><span>CHECK-IN 入住</span><input type="date" name="checkin" required /></label>
-          <label class="field"><span>CHECK-OUT 退房</span><input type="date" name="checkout" required /></label>
+          <label class="field"><span>CHECK-IN 入住</span><input type="text" name="checkin" placeholder="YYYY/MM/DD" inputmode="numeric" required /></label>
+          <label class="field"><span>CHECK-OUT 退房</span><input type="text" name="checkout" placeholder="YYYY/MM/DD" inputmode="numeric" required /></label>
         </div>
         <div class="grid2">
           <label class="field"><span>GUESTS 人数</span>
@@ -491,9 +491,14 @@ We'll do the rest.</h2>
   document.getElementById('enquiry').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
-    const subject = encodeURIComponent(`[山谷溪寓 enquiry] ${f.get('checkin')||'-'} to ${f.get('checkout')||'-'}`);
+    const norm = v => (v || '-').toString().trim().replace(/\//g, '-');
+    const checkin = norm(f.get('checkin'));
+    const checkout = norm(f.get('checkout'));
+    const guests = (f.get('guests')||'-').toString().trim();
+    const contact = (f.get('contact')||'-').toString().trim();
+    const subject = encodeURIComponent(`[山谷溪寓 enquiry] ${checkin} to ${checkout}`);
     const body = encodeURIComponent(
-      `Hi Don,\n\nI'd like to enquire about 山谷溪寓 (Brook & Bean Valley Stay):\n\nCheck-in: ${f.get('checkin')||'-'}\nCheck-out: ${f.get('checkout')||'-'}\nGuests: ${f.get('guests')||'-'}\nContact: ${f.get('contact')||'-'}\n\nThank you!\n\n—— 中文 ——\nDon 您好，我想查询山谷溪寓的空房：\n入住日期：${f.get('checkin')||'-'}\n退房日期：${f.get('checkout')||'-'}\n人数：${f.get('guests')||'-'}\n联系方式：${f.get('contact')||'-'}\n谢谢！`
+      `Hi Don,\n\nI'd like to enquire about 山谷溪寓 (Brook & Bean Valley Stay):\n\nCheck-in: ${checkin}\nCheck-out: ${checkout}\nGuests: ${guests}\nContact: ${contact}\n\nThank you!\n\n—— 中文 ——\nDon 您好，我想查询山谷溪寓的空房：\n入住日期：${checkin}\n退房日期：${checkout}\n人数：${guests}\n联系方式：${contact}\n谢谢！`
     );
     const mailto = `mailto:dondong208@foxmail.com?subject=${subject}&body=${body}`;
     window.location.href = mailto;
